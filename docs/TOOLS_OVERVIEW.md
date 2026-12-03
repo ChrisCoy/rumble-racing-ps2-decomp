@@ -14,6 +14,7 @@ This document is the master index of every CLI tool, static auditor, test runner
 | [docs/tools/pcsx2-automation.md](tools/pcsx2-automation.md) | `tools/campaign.py`, `tools/drive.py`, `tools/boot_check.py`, `tools/bisect_boot.py` |
 | [docs/tools/translation-agent.md](tools/translation-agent.md) | `tools/agent.py`, `tools/ghidra/export_decomp.ps1`, `tools/prompts/translate.md` |
 | [docs/tools/test-suites.md](tools/test-suites.md) | `tests/run_tests.py`, `tests/sandbox/run_sandbox_tests.py`, `tests/oracle.py`, `tests/harvest_branch_vectors.py`, `tests/vu_exit_report.py` |
+| [docs/tools/debug-sandbox-mod.md](tools/debug-sandbox-mod.md) | **Debug Sandbox Arena & Trainer Mod** (`mods/debug_sandbox/debug_mod.c`, `inject_mod.py`, `sandbox_map.h`) |
 
 ---
 

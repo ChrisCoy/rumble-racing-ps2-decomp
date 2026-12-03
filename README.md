@@ -135,6 +135,7 @@ Exports `function_map.csv`, `data_map.csv`, `ps2recomp_stubs.toml`, `ghidra_symb
 
 - [docs/TOOLS_OVERVIEW.md](docs/TOOLS_OVERVIEW.md) — **Start here (LLMs & contributors):** tool decision matrix, CLI overview, `ps2tr/` reference, and links to dedicated guides in `docs/tools/`
 - [docs/tools/r5900-interpreter.md](docs/tools/r5900-interpreter.md) — **PS2 EE R5900 / VU0 / IPU Interpreter:** PCSX2-derived hardware semantics, dual Python/C++ fast backend, and verification rules
+- [docs/tools/debug-sandbox-mod.md](docs/tools/debug-sandbox-mod.md) — **Debug Sandbox Arena & In-Game Trainer Mod:** standalone high-RAM PS2 mod, controls, custom arena zones, and 54-test A/B suite
 - [docs/RECOMPILATION_GUIDE.md](docs/RECOMPILATION_GUIDE.md) — Full methodology, R5900/EABI pitfalls, GCC fixes, and oracle verification
 - [docs/INLINE_ASM_MIGRATION.md](docs/INLINE_ASM_MIGRATION.md) — Replacing inline COP2/VU0 assembly with portable C
 - [docs/NAKED_ASM_MIGRATION.md](docs/NAKED_ASM_MIGRATION.md) — Handling naked R5900/VU0 functions
@@ -142,8 +143,13 @@ Exports `function_map.csv`, `data_map.csv`, `ps2recomp_stubs.toml`, `ghidra_symb
 
 ---
 
-## Acknowledgments
+## Contributors & Acknowledgments
 
+### AI Contributors
+- **Claude** (Anthropic) — Reverse engineering, PS2 → C translation, differential-testing fixes, readability refactoring, and tooling.
+- **Antigravity** (Google DeepMind) — Reverse engineering, R5900/VU0/IPU interpreter & verification tooling, Debug Sandbox mod, symbol porting (`sigmatch`), and documentation.
+
+### Projects & Research
 This project was made possible thanks to the research, methodology, and open-source work from:
 
 - **[mattbruv/rumble-racing-re](https://github.com/mattbruv/rumble-racing-re)** — *Rumble Racing* reverse-engineering research and documentation.
