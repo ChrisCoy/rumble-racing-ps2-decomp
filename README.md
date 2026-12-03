@@ -147,6 +147,6 @@ Exports `function_map.csv`, `data_map.csv`, `ps2recomp_stubs.toml`, `ghidra_symb
 This project was made possible thanks to the research, methodology, and open-source work from:
 
 - **[mattbruv/rumble-racing-re](https://github.com/mattbruv/rumble-racing-re)** — *Rumble Racing* reverse-engineering research and documentation.
-- **[GameBreaker20XX/FullRumble](https://github.com/GameBreaker20XX/FullRumble)** — *Rumble Racing* modding, tools, and game internals research.
+- **[GameBreaker20XX/FullRumble](https://github.com/GameBreaker20XX/FullRumble)** — Static recompilation of *NASCAR Rumble* (PS1, `SLUS-01068`, the direct predecessor to *Rumble Racing*), inspiration for the BYOD workflow and shared engine/series reverse engineering.
 - **[RAC-Native/rac1-native-game](https://github.com/RAC-Native/rac1-native-game)** — Oracle-driven differential testing methodology, coverage-guided input variation, and EE floating-point verification insights (see [docs/RAC1_LESSONS.md](docs/RAC1_LESSONS.md)).
 - **[PCSX2](https://github.com/PCSX2/pcsx2)** & **[ps2dev](https://github.com/ps2dev/ps2dev)** — Reference R5900/VU0/IPU hardware semantics and the Emotion Engine GCC toolchain.
