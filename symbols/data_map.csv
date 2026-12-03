@@ -1,0 +1,39 @@
+original,address,size,ghidra_name,readable,confidence,status,module,path,notes
+D_000099B8,0x000099B8,,,g_scene_mgr_gp,certain,named,gfx,,
+D_001DC34C,0x001DC34C,,,_impure_ptr,likely,named,libc,,newlib reent pointer passed by the malloc/free wrappers
+D_001E9AB0,0x001E9AB0,,,g_text_manager,certain,named,text,,"global text manager: fonts[10] +0x0C, queue pool +0x34, draw state +0x3C, current font +0xD8, mode byte +0x200 (gp-0x7C40)"
+D_001E9AB4,0x001E9AB4,,,g_gs_ot,certain,named,gs,,"GS ordering-table / packet manager (gp-0x7C3C): +0x00 buffer pool, +0x04 kick tags, +0x08 current layer, +0x0C layer, +0x10 layer offset, +0x14 frame, +0x18 payload pool, +0x1C payload base, +0x20 payload offset, +0x24 mode, +0x28 depth"
+D_001E9BA0,0x001E9BA0,,,g_render_state,likely,named,gfx,,the renderer's state object (gp-0x7B50; 57 files): 64-bit dirty masks at +0x330 / +0x3F0 / +0x600
+D_001EAC00,0x001EAC00,,,g_timer_mgr,certain,named,util,,
+D_001EAC04,0x001EAC04,,,g_tex_table,likely,named,gfx,,pointer to the table pointer of 8-byte slots {bank handle
+D_001EB0A8,0x001EB0A8,,,g_scene_mgr,certain,named,gfx,,
+D_001EB0B0,0x001EB0B0,,,g_prim_ctx,certain,named,gfx,,pointer to the immediate-mode 2D/3D primitive renderer context (gp-0x6640)
+D_001EB9AC,0x001EB9AC,,,g_ui_scale_x,likely,named,ui,,horizontal factor ui_text_draw multiplies its (x / 512) position with (gp-0x5D44)
+D_001EB9B0,0x001EB9B0,,,g_ui_scale_y,likely,named,ui,,vertical factor ui_text_draw multiplies its (y / 448) position with (gp-0x5D40); also the y scale ui_text_select_font uses
+D_001ECC31,0x001ECC31,,,g_ui_text_icons_enabled,likely,named,ui,,non-zero: ui_text_draw walks g_ui_text_icon_slots and draws an icon sprite at each marker character found in the string
+D_001ECC40,0x001ECC40,,,g_ui_text_icon_slots,likely,named,ui,,"10 slots of 0x2C bytes: +0x0C flags, +0x18/+0x1C icon size (16x16), +0x20/+0x24 offset (2.0, -1.0), +0x28 marker character ('~', '*', ...)"
+D_001ECDFC,0x001ECDFC,,,g_ui_text_alpha,likely,named,ui,,0..1 alpha of UI text; the alpha byte of the colour words ui_text_draw writes (set by ui_text_set_alpha)
+D_001EEED0,0x001EEED0,,,g_hud_mgr,certain,named,hud,,
+D_001EEF80,0x001EEF80,,,g_heap_sys_bytes_used,certain,named,heap,,bytes outstanding in heap_sys_alloc blocks
+D_001EEF84,0x001EEF84,,,g_heap_sys_bytes_peak,certain,named,heap,,high-water mark of g_heap_sys_bytes_used
+D_001EEF98,0x001EEF98,,,g_heap_rover_index,likely,named,heap,,"search start index into g_heap_ranges for the first-fit/best-fit scans, shifted by heap_free (gp-0x2758)"
+D_001EEF9C,0x001EEF9C,,,g_heap_range_count,certain,named,heap,,"number of words in g_heap_ranges (gp-0x2754) | CORRECTION 2026-12-02: holds the INDEX OF THE LAST boundary word (word count - 1), e.g. 3 right after heap_reset_ranges for the 4-word table [base, base, base+size, base+size]; free ranges are the pairs at odd indices"
+D_001EEFA0,0x001EEFA0,,,g_heap_ranges,certain,named,heap,,"sorted free-range boundary table (pairs start,end) used by heap_alloc/heap_free (gp-0x2750)"
+D_001F0194,0x001F0194,,,g_rand_a_index,certain,named,math,,write index of math_rand_next_a (decrements mod 20)
+D_001F01A0,0x001F01A0,,,g_rand_a_table,certain,named,math,,20-word state table of math_rand_next_a
+D_001F01F0,0x001F01F0,,,g_rand_b_index,certain,named,math,,write index of math_rand_next_b
+D_001F0200,0x001F0200,,,g_rand_b_table,certain,named,math,,20-word state table of math_rand_next_b
+D_001F08BC,0x001F08BC,,,g_gs_ot_dmac_handler,likely,named,gs,,AddDmacHandler id for VIF1 (-1 when registration failed); removed by gs_ot_shutdown
+D_001F1AA0,0x001F1AA0,,,g_camera,certain,named,camera,,pointer to the currently active 0x660-byte Camera object ($gp+0x3B0)
+D_001F21D4,0x001F21D4,,,g_res_reloc_base,likely,named,res,,gp+0xAE4: set by RR_HandleRPNS from the chunk's first word; res_dispatch_chunks adds it to the three reloc addresses (node+0x28/2C/30) of every node it dispatches
+D_001F2B20,0x001F2B20,,,g_ui_text_shadow_dist,likely,named,ui,,drop-shadow offset in pixels (+-128); shadow drawn when > 0 (ui_text_set_shadow)
+D_001F2B24,0x001F2B24,,,g_ui_text_shadow_alpha,likely,named,ui,,drop-shadow opacity 0..1 (ui_text_set_shadow)
+D_001F2B28,0x001F2B28,,,g_ui_text_outline,likely,named,ui,,outline strength 0..3 (ui_text_set_outline); ui_text_draw draws 3 rings of 6 offset copies when > 0
+D_001FD0B0,0x001FD0B0,,,g_gs_vram_texture_allocs,likely,named,gs,,"array of gs_vram allocator objects (stride 0x414), 2 used by gs_vram_alloc_texture; most code addresses it as the constant 0x001FD0B0"
+D_FFFF83C4,0xFFFF83C4,,,g_gs_ot_gp,certain,named,gs,,same slot as g_gs_ot (D_001E9AB4) spelled gp-relative
+D_FFFF99C0,0xFFFF99C0,,,g_prim_ctx_gp,certain,named,gfx,,gp-relative twin of g_prim_ctx (D_001EB0B0
+D_FFFFD898,0xFFFFD898,,,g_heap_arena_size,certain,named,heap,,gp-0x2768: arena size; starts 0x01C6F000 and shrinks by 0x1000 until heap_sys_alloc succeeds (heap_reserve_arena); read by heap_reset_ranges
+D_FFFFD89C,0xFFFFD89C,,,g_heap_arena_base,certain,named,heap,,"gp-0x2764: arena block stored by heap_reserve_arena (heap_sys_alloc), memset + first boundary in heap_reset_ranges, freed by heap_release_arena"
+D_FFFFD8A8,0xFFFFD8A8,,,g_heap_rover_index_gp,certain,named,heap,,gp-0x2758: same slot as g_heap_rover_index (D_001EEF98); heap_reset_ranges sets it to 1
+D_FFFFD8AC,0xFFFFD8AC,,,g_heap_range_count_gp,certain,named,heap,,gp-0x2754: same slot as g_heap_range_count (D_001EEF9C); heap_reset_ranges sets it to 3
+D_FFFFD8B0,0xFFFFD8B0,,,g_heap_ranges_gp,certain,named,heap,,"gp-0x2750 spelled as a gp-relative symbol: same slot as g_heap_ranges (D_001EEFA0); heap_release_arena frees it, heap_reset_ranges fills it"

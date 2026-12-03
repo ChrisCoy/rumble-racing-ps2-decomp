@@ -1,0 +1,47 @@
+# Local configuration with machine-specific paths (copy from config.example.toml)
+config.toml
+
+# Generated build artifacts, ELFs, ISOs, difftest samples, savestates, Ghidra projects
+work/
+memory/
+
+# Generated from the user's retail ELF (contains masked instruction words; run `tools/sigmatch.py build` locally)
+symbols/function_signatures.json
+
+# Mod build outputs
+mods/*/build/
+
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Compiled binaries & copyrighted PS2 disc/ELF/savestate files
+*.dll
+*.so
+*.dylib
+*.exe
+*.o
+*.obj
+*.a
+*.lib
+*.pdb
+*.elf
+*.iso
+*.bin
+*.cue
+*.p2s
+
+# Local IDE / AI machine-specific configs (reusable agents/skills in .claude/ and .opencode/ ARE tracked)
+.claude/scheduled_tasks.lock
+.claude/settings.local.json
+.mcp.json
+opencode.json
+.vscode/
+.idea/
+
+# OS metadata
+.DS_Store
+Thumbs.db

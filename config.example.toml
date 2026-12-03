@@ -1,0 +1,62 @@
+# Configuration template for the Rumble Racing (SLUS_201.74) PS2 C codebase & toolchain.
+# Copy this file to `config.toml` and fill in the paths for your local machine.
+# `config.toml` is gitignored so your local paths are never committed.
+
+[inputs]
+# Original retail PS2 ELF extracted from your own copy of Rumble Racing (USA, SLUS_201.74)
+elf           = "path/to/SLUS_201.74"
+# Optional Ghidra function export CSV (name,start,end,...); tools also work with symbols/function_map.csv
+functions_csv = "path/to/slus_functions.csv"
+
+[paths]
+work   = "work"        # generated build artifacts, ELF/ISO outputs, difftest samples (gitignored)
+memory = "memory"      # optional translation-loop state when running tools/agent.py (gitignored)
+src    = "src"         # organized readable C sources (mapped by symbols/function_map.csv)
+
+[compiler]
+# ps2dev GCC for the Emotion Engine (github.com/ps2dev/ps2dev)
+gcc    = "path/to/ps2dev/ee/bin/mips64r5900el-ps2-elf-gcc"
+# Native R5900 EABI = the original game's calling convention (ints a0-a3,t0-t3; floats f12-f19; 32-bit long and
+# pointers), so translated C and original MIPS call each other directly. -G0: $gp is never used by C code.
+flags  = ["-march=r5900", "-mabi=eabi", "-mlong32", "-mno-abicalls", "-fno-pic", "-G0", "-mhard-float", "-msingle-float",
+          "-std=gnu11", "-ffreestanding", "-fno-builtin", "-fomit-frame-pointer", "-fno-stack-protector",
+          "-fno-asynchronous-unwind-tables", "-fno-strict-aliasing", "-fno-tree-loop-distribute-patterns",
+          "-ffp-contract=off", "-fpermissive", "-w",
+          "-mno-check-zero-division",
+          "-fno-optimize-sibling-calls",
+          "-fno-isolate-erroneous-paths-dereference", "-fno-delete-null-pointer-checks"]
+# Grow every GCC frame smaller than the original function's up to the original size (ps2tr/gcc_stack.py)
+frame_parity = true
+# GCC emits memcpy calls for struct copies: link them to the game's own memcpy.
+memcpy = "0x001195E0"
+opt_levels = ["-O1", "-O2", "-Os"]
+
+[compare]
+accept_score = 0.40
+max_attempts_per_function = 2
+
+[llm]
+backend = "manual"
+model   = ""
+timeout = 120
+
+[pcsx2]
+# Optional live PCSX2 settings (only needed for tools/campaign.py, tools/boot_check.py, tools/build_iso.py, tests/sandbox/)
+enabled         = false
+exe             = "path/to/pcsx2-qt"
+disc            = "path/to/Rumble Racing (USA).bin"
+savestate       = ""
+nogui           = false
+boot_wait       = 40
+startup_timeout = 180
+game_code_end   = "0x001E0000"
+auto_launch     = true
+host            = "127.0.0.1"
+port            = 21512
+scratch_base    = "0x01C00000"
+park_pc         = ""
+gp              = "0x1F16F0"
+vectors         = 8
+timeout         = 3.0
+allow_calls     = false
+behavior_min_score = 0.5
