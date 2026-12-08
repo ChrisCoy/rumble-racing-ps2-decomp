@@ -96,7 +96,7 @@ void game_mode_init(s32 a0, s32 a1) {
         prim_init();
         timer_init();
         ipu_img_init();
-        math_rand_sys_init(0);
+        math_rand_sys_init(ps2_mfc0_count()); /* orig 0x00165354: mfc0 $a0, $Count */
         dyn_shadow_sys_init(0);
         scene_init(2, 2, 0);
         gfx_scene_item_sys_init();
@@ -153,7 +153,7 @@ void game_mode_init(s32 a0, s32 a1) {
         scene_init(2, 2, 0);
         track_sys_init();
         race_voice_queue_init();
-        math_rand_sys_init(replay_init_buffers(0));
+        math_rand_sys_init(replay_init_buffers(ps2_mfc0_count())); /* orig 0x0016556C: mfc0 $a0, $Count */
         res_list_init();
         audio_race_init(0);
         actor_sys_init();

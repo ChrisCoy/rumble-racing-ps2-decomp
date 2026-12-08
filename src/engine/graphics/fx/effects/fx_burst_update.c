@@ -45,11 +45,11 @@ void fx_burst_update(f32 dt, u8 *obj) {
                 u8 buf[16];
 
                 u32 rnd1 = (u32)math_rand_next_a();
-                f32 fRnd1 = (f32)((rnd1 & 0x7FFFFF) | 0x3F800000) - 1.0f;
+                union { u32 u; f32 f; } rb1; rb1.u = (rnd1 & 0x7FFFFF) | 0x3F800000; f32 fRnd1 = rb1.f - 1.0f; /* mtc1: bit pattern, not a numeric cast */
                 pt.x += *(f32 *)(obj + 0x1F4) * (1.0f - fRnd1 * 2.0f);
 
                 u32 rnd2 = (u32)math_rand_next_a();
-                f32 fRnd2 = (f32)((rnd2 & 0x7FFFFF) | 0x3F800000) - 1.0f;
+                union { u32 u; f32 f; } rb2; rb2.u = (rnd2 & 0x7FFFFF) | 0x3F800000; f32 fRnd2 = rb2.f - 1.0f; /* mtc1: bit pattern, not a numeric cast */
                 pt.z += *(f32 *)(obj + 0x1F4) * (1.0f - fRnd2 * 2.0f);
 
                 fx_obj_emit_particle(*(s32 *)(obj + 0x1E8), 0x21, (f32 *)&pt, buf);
@@ -183,8 +183,8 @@ void fx_burst_update(f32 dt, u8 *obj) {
 
                 if (dist < *(f32 *)(ent + 0x74) + *(f32 *)(obj + 0x64) + radHalf) {
                     if (*(s32 *)(ent + 0xFC) >= 0) {
-                        void (*callback)(s32, s32) = *(void (**)(s32, s32))(ent + 0xAC);
-                        callback(8, ent);
+                        void (*callback)(s32, s32, s32, s32) = *(void (**)(s32, s32, s32, s32))(ent + 0xAC);
+                        callback(8, ent, 0, 0); /* orig 0x001A9280: a2 = a3 = 0 (actor_prop_dispatch case 8 stores a2 at +0xF8) */
                     }
                     if (!(*(u32 *)(ent + 0xD4) & 4)) {
                         *(s16 *)(ent + 0xC4) -= 1;
