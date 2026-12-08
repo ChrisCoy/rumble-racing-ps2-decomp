@@ -268,7 +268,7 @@ void frontend_init_screens(void) {
         D_00228898 = 0;
 
         for (i = 0; i < 0x24; i++) {
-            base[0x102 + i * 3] = (i < 0xb) ? 0 : 1;
+            base[0x102 + i * 3] = (i < 0xb) ? 1 : 0;
             base[0x103 + i * 3] = 0;
             base[0x104 + i * 3] = 0;
         }
